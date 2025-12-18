@@ -6,6 +6,7 @@ const bodyParser = require('body-parser');
 
 const { connectDB } = require('../config/db');
 const authRoutes = require('../routes/authRoutes');
+const menuRoutes = require('../routes/menuRoutes');
 
 connectDB();
 const app = express();
@@ -14,9 +15,10 @@ app.use(bodyParser.json({ limit: '4mb' }));
 app.use(helmet());
 app.use(cors());
 
-app.get('/', (req, res) => res.send('Auth service running'));
+app.get('/', (req, res) => res.send('PeachShadow API service running'));
 
 app.use('/v1/auth/', authRoutes);
+app.use('/v1/menus/', menuRoutes);
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

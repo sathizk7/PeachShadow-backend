@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "nodemon api/index.js",
     "start": "node api/index.js",
-    "test": "echo \"No tests\" && exit 0"
+    "test": "echo \"No tests\" && exit 0",
+    "seed:menus": "node scripts/seedMenuData.js",
+    "create:admin": "node scripts/createAdmin.js"
   },
   "author": "Auto-generated",
   "license": "MIT",
