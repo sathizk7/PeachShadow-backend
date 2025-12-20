@@ -25,5 +25,11 @@ app.use((err, req, res, next) => {
   res.status(400).json({ message: err.message });
 });
 
+// Local dev: start a server only when not running on Vercel
 const PORT = process.env.PORT || 5001;
-app.listen(PORT, () => console.log(`Auth service running on port ${PORT}`));
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`Auth service running on port ${PORT}`));
+}
+
+// Vercel serverless handler
+module.exports = (req, res) => app(req, res);

@@ -49,3 +49,5 @@ build/
 .cache
 .nyc_output
 coverage/
+.vercel
+.env*.local
