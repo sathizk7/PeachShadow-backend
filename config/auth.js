@@ -3,7 +3,6 @@ const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const RefreshToken = require('../models/RefreshToken');
 const VerifyToken = require('../models/VerifyToken');
-const { v4: uuidv4 } = require('uuid');
 
 const signInToken = (user) => {
   return jwt.sign(
@@ -35,7 +34,7 @@ const generateAccessToken = (user) => {
 };
 
 const generateRefreshToken = async (user) => {
-  const tokenId = uuidv4();
+  const tokenId = crypto.randomUUID();
   const expiresIn = process.env.JWT_REFRESH_LIFETIME || '7d';
   // compute expiresAt timestamp
   const ms = require('ms');
@@ -60,7 +59,7 @@ const generateRefreshToken = async (user) => {
 };
 
 const tokenForVerify = async (user) => {
-  const verifyId = uuidv4();
+  const verifyId = crypto.randomUUID();
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
   try {
     await VerifyToken.create({ verifyId, userId: user._id, expiresAt });
